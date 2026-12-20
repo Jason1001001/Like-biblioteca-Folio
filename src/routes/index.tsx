@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
 
 const secciones = [
   { to: "/academico", t: "Guía académica", d: "Te decimos qué leer según nivel y carrera. Nuestro gran diferencial." },
+  { to: "/categorias", t: "Categorías", d: "Explora libros por editoriales y géneros en nuestro catálogo maestro." },
   { to: "/comunidad", t: "Publica tu historia", d: "Escribe gratis. Si tu historia triunfa, la imprimimos y la vendemos." },
   { to: "/comics", t: "Cómics y arte", d: "Cómic digital, dibujo a lápiz y arte. Del éxito al papel." },
   { to: "/especiales", t: "Ediciones especiales", d: "Libros raros, difíciles de conseguir y selecciones curadas." },

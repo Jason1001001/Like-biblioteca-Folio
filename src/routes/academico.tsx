@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import { niveles } from "@/lib/data";
+import { useThemeStore } from "@/hooks/use-theme-store";
 
 export const Route = createFileRoute("/academico")({
   head: () => ({
@@ -364,13 +365,12 @@ function LibroPackVisual({
 }
 
 function Academico() {
+  const { mode } = useThemeStore();
   const [sel, setSel] = useState(niveles[0]!.id);
-  const [nocturno, setNocturno] = useState(false);
-  const [lectura, setLectura] = useState(false);
   const nivel = niveles.find((n) => n.id === sel)!;
 
-  const esNocturno = nocturno;
-  const esSepia = lectura && !nocturno;
+  const esNocturno = mode === 'nocturno';
+  const esSepia = mode === 'lectura';
 
   const navAlignClasses =
     "[&_header_nav]:!ml-auto [&_header_nav]:!justify-end [&_header_nav]:!translate-x-5 sm:[&_header_nav]:!translate-x-6 md:[&_header_nav]:!translate-x-8 lg:[&_header_nav]:!translate-x-10 xl:[&_header_nav]:!translate-x-12";
@@ -403,58 +403,9 @@ function Academico() {
     ? "rounded-full bg-[#F5B82E] px-2.5 py-0.5 text-xs font-semibold !text-[#0B0F17]"
     : "rounded-full bg-[#F5B82E] px-2.5 py-0.5 text-xs font-semibold !text-[#1F1A14]";
 
-  const toggleLectura = () => {
-    setLectura((prev) => {
-      const next = !prev;
-      if (next) setNocturno(false);
-      return next;
-    });
-  };
-
-  const toggleNocturno = () => {
-    setNocturno((prev) => {
-      const next = !prev;
-      if (next) setLectura(false);
-      return next;
-    });
-  };
-
-  const nocturnoBtnClass = esNocturno
-    ? "bg-[#14532D] !text-[#DCFCE7] hover:bg-[#166534]"
-    : "bg-white !text-[#061B3A] hover:bg-[#F3F4F6]";
-
-  const lecturaBtnClass = lectura
-    ? "bg-[#5B21B6] !text-white hover:bg-[#4C1D95]"
-    : "bg-white !text-[#061B3A] hover:bg-[#F3F4F6]";
-
   return (
     <div className={rootClasses}>
-      <div className="relative">
-        <SiteHeader />
-        <div className="pointer-events-none fixed inset-x-0 top-[76px] z-40 flex w-full justify-end pr-2 sm:pr-3 md:pr-4 lg:pr-6 xl:pr-8">
-          <div className="pointer-events-auto inline-flex items-center gap-3">
-            <button
-              onClick={toggleLectura}
-              className={`rounded-full border-0 px-4 py-2 text-sm font-semibold shadow-sm transition ${lecturaBtnClass}`}
-            >
-              {lectura ? "Salir de la lectura" : "Modo lectura"}
-            </button>
-            <button
-              onClick={toggleNocturno}
-              className={`inline-flex items-center gap-1.5 rounded-full border-0 px-4 py-2 text-sm font-semibold shadow-sm transition ${nocturnoBtnClass}`}
-            >
-              {esNocturno ? (
-                <span aria-hidden="true" className="inline-block -scale-x-100">
-                  🌙
-                </span>
-              ) : (
-                <span aria-hidden="true">☀️</span>
-              )}
-              <span>{esNocturno ? "Visión nocturna: ON" : "Visión nocturna"}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <SiteHeader />
 
       <PageTitle kicker="Nuestro gran enganche" title="¿No sabes qué libro comprar para estudiar?">
         Elige el nivel y te entregamos una ruta de lectura curada, con orden sugerido, manual y caja protectora Folio.

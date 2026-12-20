@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcademicoRouteImport } from './routes/academico'
+import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as ComicsRouteImport } from './routes/comics'
 import { Route as ComunidadRouteImport } from './routes/comunidad'
 import { Route as EspecialesRouteImport } from './routes/especiales'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AcademicoRoute = AcademicoRouteImport.update({
   id: '/academico',
   path: '/academico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriasRoute = CategoriasRouteImport.update({
+  id: '/categorias',
+  path: '/categorias',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComicsRoute = ComicsRouteImport.update({
@@ -44,6 +50,7 @@ const EspecialesRoute = EspecialesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/academico': typeof AcademicoRoute
+  '/categorias': typeof CategoriasRoute
   '/comics': typeof ComicsRoute
   '/comunidad': typeof ComunidadRoute
   '/especiales': typeof EspecialesRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/academico': typeof AcademicoRoute
+  '/categorias': typeof CategoriasRoute
   '/comics': typeof ComicsRoute
   '/comunidad': typeof ComunidadRoute
   '/especiales': typeof EspecialesRoute
@@ -59,21 +67,42 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/academico': typeof AcademicoRoute
+  '/categorias': typeof CategoriasRoute
   '/comics': typeof ComicsRoute
   '/comunidad': typeof ComunidadRoute
   '/especiales': typeof EspecialesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/academico' | '/comics' | '/comunidad' | '/especiales'
+  fullPaths:
+    | '/'
+    | '/academico'
+    | '/categorias'
+    | '/comics'
+    | '/comunidad'
+    | '/especiales'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/academico' | '/comics' | '/comunidad' | '/especiales'
-  id: '__root__' | '/' | '/academico' | '/comics' | '/comunidad' | '/especiales'
+  to:
+    | '/'
+    | '/academico'
+    | '/categorias'
+    | '/comics'
+    | '/comunidad'
+    | '/especiales'
+  id:
+    | '__root__'
+    | '/'
+    | '/academico'
+    | '/categorias'
+    | '/comics'
+    | '/comunidad'
+    | '/especiales'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcademicoRoute: typeof AcademicoRoute
+  CategoriasRoute: typeof CategoriasRoute
   ComicsRoute: typeof ComicsRoute
   ComunidadRoute: typeof ComunidadRoute
   EspecialesRoute: typeof EspecialesRoute
@@ -93,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/academico'
       fullPath: '/academico'
       preLoaderRoute: typeof AcademicoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categorias': {
+      id: '/categorias'
+      path: '/categorias'
+      fullPath: '/categorias'
+      preLoaderRoute: typeof CategoriasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comics': {
@@ -122,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcademicoRoute: AcademicoRoute,
+  CategoriasRoute: CategoriasRoute,
   ComicsRoute: ComicsRoute,
   ComunidadRoute: ComunidadRoute,
   EspecialesRoute: EspecialesRoute,
