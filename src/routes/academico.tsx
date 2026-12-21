@@ -65,13 +65,13 @@ function Academico() {
     ? `min-h-screen bg-[#070B12] text-[#E6ECF5] [&_header]:!bg-[#0B111C]/95 [&_header]:border-b [&_header]:border-white/10 [&_header_a_span]:!text-[#FF4D6D] [&_header_nav_a]:!text-[#4ADE80] [&_header_nav_a:hover]:!text-[#86EFAC] ${navAlignClasses} [&_h1]:!text-[#93C5FD] [&_h2]:!text-[#E6ECF5] [&_p]:!text-[#CBD5E1] [&_h1+p]:!text-[#CBD5E1] [&_h1~div_p]:!text-[#CBD5E1] [&_section_p:first-child]:!text-[#C4B5FD] [&_div:has(>h1)>p:first-child]:!text-[#C4B5FD] [&_[class*='kicker']]:!text-[#C4B5FD] [&_[class*='eyebrow']]:!text-[#C4B5FD]`
     : esSepia
       ? `min-h-screen bg-[#F4ECD8] text-[#2C2217] [&_header]:!bg-[#EAE0C8]/95 [&_header]:border-b [&_header]:border-[#2C2217]/15 [&_header_a_span]:!text-[#B91C1C] [&_header_nav_a]:!text-[#2D6A4F] [&_header_nav_a:hover]:!text-[#1B4332] ${navAlignClasses} [&_h1]:!text-[#1E3A5F] [&_h2]:!text-[#2C2217] [&_p]:!text-[#2C2217] [&_h1+p]:!text-[#2C2217] [&_h1~div_p]:!text-[#2C2217] [&_section_p:first-child]:!text-[#5B21B6] [&_div:has(>h1)>p:first-child]:!text-[#5B21B6] [&_[class*='kicker']]:!text-[#5B21B6] [&_[class*='eyebrow']]:!text-[#5B21B6]`
-      : `min-h-screen bg-[#F4ECD8] text-[#2C2217] [&_header]:!bg-[#EAE0C8]/95 [&_header]:border-b [&_header]:border-[#2C2217]/15 [&_header_a_span]:!text-[#B91C1C] [&_header_nav_a]:!text-[#2D6A4F] [&_header_nav_a:hover]:!text-[#1B4332] ${navAlignClasses} [&_h1]:!text-[#1E3A5F] [&_h2]:!text-[#2C2217] [&_p]:!text-[#2C2217] [&_h1+p]:!text-[#2C2217] [&_h1~div_p]:!text-[#2C2217] [&_section_p:first-child]:!text-[#5B21B6] [&_div:has(>h1)>p:first-child]:!text-[#5B21B6] [&_[class*='kicker']]:!text-[#5B21B6] [&_[class*='eyebrow']]:!text-[#5B21B6]`;
+      : `min-h-screen bg-[#FAF5EA] text-[#0D0D0D] [&_header_a_span]:!text-[#D92D20] [&_header_nav_a]:!text-[#3B9A2A] [&_header_nav_a:hover]:!text-[#2D7A20] ${navAlignClasses} [&_h1]:!text-[#061B3A] [&_h2]:!text-[#0D0D0D] [&_p]:!text-[#0D0D0D] [&_h1+p]:!text-[#0D0D0D] [&_h1~div_p]:!text-[#0D0D0D] [&_section_p:first-child]:!text-[#6D28D9] [&_div:has(>h1)>p:first-child]:!text-[#6D28D9] [&_[class*='kicker']]:!text-[#6D28D9] [&_[class*='eyebrow']]:!text-[#6D28D9]`;
 
   const cardClasses = esNocturno
     ? "rounded-lg border border-white/15 bg-[#111827] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
     : esSepia
       ? "rounded-lg border border-[#2C2217]/15 bg-[#FBF6EA] p-5 shadow-[0_2px_12px_rgba(44,34,23,0.06)]"
-      : "rounded-lg border border-[#2C2217]/15 bg-[#FBF6EA] p-5 shadow-[0_2px_12px_rgba(44,34,23,0.06)]";
+      : "rounded-lg border border-black/10 bg-[#F5F5F7] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)]";
 
   const titleClasses = esNocturno
     ? "mt-2 text-lg font-bold !text-[#93C5FD]"
@@ -105,9 +105,7 @@ function Academico() {
                 onClick={() => setSel(n.id)}
                 className={`rounded-full border px-4 py-2 text-sm font-medium ${
                   sel === n.id
-                    ? esNocturno || esSepia
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-[#C75A1B] bg-[#C75A1B] text-white"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : esNocturno
                       ? "border-white/20 bg-[#162032] !text-[#E6ECF5] hover:bg-[#22314B]"
                       : esSepia
@@ -130,7 +128,7 @@ function Academico() {
               <li key={l} className={`flex flex-col justify-between ${cardClasses}`}>
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`font-display text-3xl ${esNocturno ? "text-[#F5B82E]" : esSepia ? "text-primary" : "text-[#C75A1B]"}`}>{i + 1}</span>
+                    <span className={`font-display text-3xl ${esNocturno ? "text-[#F5B82E]" : "text-primary"}`}>{i + 1}</span>
                     <span className={badgeClasses}>{categoria}</span>
                   </div>
                   <LibroPackVisual
@@ -159,7 +157,7 @@ function Academico() {
               <li key={item.titulo} className={`flex flex-col justify-between ${cardClasses}`}>
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`font-display text-2xl ${esNocturno ? "text-[#F5B82E]" : esSepia ? "text-primary" : "text-[#C75A1B]"}`}>{i + 1}</span>
+                    <span className={`font-display text-2xl ${esNocturno ? "text-[#F5B82E]" : "text-primary"}`}>{i + 1}</span>
                     <span className={badgeClasses}>{item.genero}</span>
                   </div>
                   <LibroPackVisual
@@ -189,7 +187,7 @@ function Academico() {
                 <li key={item.titulo} className={`flex flex-col justify-between ${cardClasses}`}>
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`font-display text-2xl ${esNocturno ? "text-[#F5B82E]" : esSepia ? "text-primary" : "text-[#C75A1B]"}`}>{i + 1}</span>
+                      <span className={`font-display text-2xl ${esNocturno ? "text-[#F5B82E]" : "text-primary"}`}>{i + 1}</span>
                       <span className={badgeClasses}>{item.formato}</span>
                     </div>
                     <LibroPackVisual
