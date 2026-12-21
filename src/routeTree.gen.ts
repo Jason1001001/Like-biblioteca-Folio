@@ -15,6 +15,7 @@ import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as ComicsRouteImport } from './routes/comics'
 import { Route as ComunidadRouteImport } from './routes/comunidad'
 import { Route as EspecialesRouteImport } from './routes/especiales'
+import { Route as LibroSlugRouteImport } from './routes/libro.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const EspecialesRoute = EspecialesRouteImport.update({
   path: '/especiales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibroSlugRoute = LibroSlugRouteImport.update({
+  id: '/libro/$slug',
+  path: '/libro/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/comics': typeof ComicsRoute
   '/comunidad': typeof ComunidadRoute
   '/especiales': typeof EspecialesRoute
+  '/libro/$slug': typeof LibroSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/comics': typeof ComicsRoute
   '/comunidad': typeof ComunidadRoute
   '/especiales': typeof EspecialesRoute
+  '/libro/$slug': typeof LibroSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/comics': typeof ComicsRoute
   '/comunidad': typeof ComunidadRoute
   '/especiales': typeof EspecialesRoute
+  '/libro/$slug': typeof LibroSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/comics'
     | '/comunidad'
     | '/especiales'
+    | '/libro/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/comics'
     | '/comunidad'
     | '/especiales'
+    | '/libro/$slug'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/comics'
     | '/comunidad'
     | '/especiales'
+    | '/libro/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   ComicsRoute: typeof ComicsRoute
   ComunidadRoute: typeof ComunidadRoute
   EspecialesRoute: typeof EspecialesRoute
+  LibroSlugRoute: typeof LibroSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EspecialesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libro/$slug': {
+      id: '/libro/$slug'
+      path: '/libro/$slug'
+      fullPath: '/libro/$slug'
+      preLoaderRoute: typeof LibroSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComicsRoute: ComicsRoute,
   ComunidadRoute: ComunidadRoute,
   EspecialesRoute: EspecialesRoute,
+  LibroSlugRoute: LibroSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

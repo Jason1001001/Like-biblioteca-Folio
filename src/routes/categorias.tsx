@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import { niveles } from "@/lib/data";
@@ -154,24 +154,38 @@ function Categorias() {
   const esNocturno = mode === 'nocturno';
   const esSepia = mode === 'lectura';
   const editorialesDef = [
-    { name: "SM Chile", link: "https://cl.tiendasm.com/" },
-    { name: "Salamandra / Emecé", link: "https://www.penguinlibros.com/cl/12185-salamandra" },
-    { name: "Alfaguara Infantil", link: "https://www.penguinlibros.com/cl/12102-alfaguara-infantil" },
-    { name: "Zig-Zag", link: "https://tienda.zigzag.cl/" },
-    { name: "Editorial Alianza", link: "https://www.alianzaeditorial.es/" },
-    { name: "Editorial Gredos", link: "https://www.editorialgredos.com/" },
-    { name: "Editorial Sirio", link: "https://editorialsirio.com/" },
-    { name: "Debolsillo", link: "https://www.penguinlibros.com/cl/12128-debolsillo" },
+    { name: "SM Chile", aliases: ["SM Chile"], link: "https://cl.tiendasm.com/" },
+    { name: "Salamandra / Emecé", aliases: ["Salamandra", "Emecé"], link: "https://www.penguinlibros.com/cl/12185-salamandra" },
+    { name: "Alfaguara Infantil", aliases: ["Alfaguara"], link: "https://www.penguinlibros.com/cl/12102-alfaguara-infantil" },
+    { name: "Zig-Zag", aliases: ["Zig-Zag"], link: "https://tienda.zigzag.cl/" },
+    { name: "Editorial Alianza", aliases: ["Alianza"], link: "https://www.alianzaeditorial.es/" },
+    { name: "Editorial Gredos", aliases: ["Gredos"], link: "https://www.editorialgredos.com/" },
+    { name: "Editorial Sirio", aliases: ["Sirio"], link: "https://editorialsirio.com/" },
+    { name: "Debolsillo", aliases: ["Debolsillo"], link: "https://www.penguinlibros.com/cl/12128-debolsillo" },
+    { name: "Losada / Cátedra", aliases: ["Losada", "Cátedra"] },
+    { name: "Curaduría Folio", aliases: ["Curaduría Folio"] },
   ];
 
   const todosLibros = niveles.flatMap(n => [
-    ...n.libros.map(l => ({ titulo: l, nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(l.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } })),
-    ...n.complementarios.map(c => ({ titulo: c.titulo, nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(c.titulo.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } }))
+    ...n.libros.map(l => ({ titulo: l, slug: slugify(l), nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(l.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } })),
+    ...n.complementarios.map(c => ({ titulo: c.titulo, slug: slugify(c.titulo), nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(c.titulo.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } })),
+    ...(n.especialesNivel ?? []).map(e => ({ titulo: e.titulo, slug: slugify(e.titulo), nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(e.titulo.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } }))
   ]);
+
+  const editorialDe = (sello: string) => {
+    const partesSello = sello.split("/").map(slugify);
+    const coincidencias = editorialesDef.filter(ed =>
+      ed.aliases.some(alias => partesSello.some(parte => parte.includes(slugify(alias))))
+    );
+    const editorialPrincipal = coincidencias.find(ed =>
+      ed.aliases.some(alias => partesSello[0]?.includes(slugify(alias)))
+    );
+    return editorialPrincipal ?? coincidencias[0];
+  };
 
   const librosPorEditorial = editorialesDef.map(ed => ({
     ...ed,
-    libros: todosLibros.filter(l => l.edicion.sello.toLowerCase().includes(ed.name.toLowerCase().split(' ')[0]!))
+    libros: todosLibros.filter(l => editorialDe(l.edicion.sello) === ed)
   }));
 
   const navAlignClasses =
@@ -190,10 +204,10 @@ function Categorias() {
       : "rounded-lg border border-black/10 bg-[#F5F5F7] p-4 shadow-sm";
 
   const btnCartClasses = esNocturno
-    ? "mt-4 w-full rounded-full bg-[#2563EB] py-2 text-sm font-medium text-white hover:bg-[#1D4ED8]"
+    ? "mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#2563EB] py-2 text-center text-sm font-medium text-white hover:bg-[#1D4ED8]"
     : esSepia
-      ? "mt-4 w-full rounded-full bg-[#1E4E79] py-2 text-sm font-medium text-[#FBF6EA] hover:bg-[#163A5A]"
-      : "mt-4 w-full rounded-full bg-[#1D5FA8] py-2 text-sm font-medium text-white hover:bg-[#164B87]";
+      ? "mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#1E4E79] py-2 text-center text-sm font-medium text-[#FBF6EA] hover:bg-[#163A5A]"
+      : "mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#1D5FA8] py-2 text-center text-sm font-medium text-white hover:bg-[#164B87]";
 
   return (
     <div className={rootClasses}>
@@ -207,7 +221,7 @@ function Categorias() {
           <section key={ed.name} className="mb-16 border-t pt-8">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-2xl font-bold text-[#061B3A]">{ed.name}</h2>
-              <a href={ed.link} target="_blank" rel="noopener" className="text-sm font-bold text-primary hover:underline">Ir a tienda oficial →</a>
+              {ed.link && <a href={ed.link} target="_blank" rel="noopener" className="text-sm font-bold text-primary hover:underline">Ir a tienda oficial →</a>}
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {ed.libros.map(libro => (
@@ -217,7 +231,7 @@ function Categorias() {
                     <h3 className={`mt-3 text-sm font-bold leading-tight line-clamp-2 ${esNocturno ? "text-[#93C5FD]" : esSepia ? "text-[#1E3A5F]" : "text-[#061B3A]"}`}>{libro.titulo}</h3>
                     <p className="mt-1 text-[10px] font-semibold text-primary uppercase">{libro.nivel}</p>
                   </div>
-                  <button className={btnCartClasses}>Comprar</button>
+                  <Link to="/libro/$slug" params={{ slug: libro.slug }} className={btnCartClasses}>Comprar</Link>
                 </div>
               ))}
             </div>
@@ -243,7 +257,7 @@ function Categorias() {
                     <td className="px-6 py-4 opacity-70">{libro.edicion.sello}</td>
                     <td className="px-6 py-4 text-xs font-bold text-primary uppercase">{libro.nivel}</td>
                     <td className="px-6 py-4">
-                      <button className="text-sm font-bold text-primary hover:underline">Comprar</button>
+                      <Link to="/libro/$slug" params={{ slug: libro.slug }} className="text-sm font-bold text-primary hover:underline">Revisar</Link>
                     </td>
                   </tr>
                 ))}
