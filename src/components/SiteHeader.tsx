@@ -11,7 +11,7 @@ const links = [
   { to: "/especiales", label: "Ediciones especiales" },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ sticky = true }: { sticky?: boolean } = {}) {
   const navigate = useNavigate();
   const { mode } = useThemeStore();
   const randomButtonColor =
@@ -29,7 +29,9 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="border-b bg-background/90 backdrop-blur sticky top-0 z-10">
+    <header
+      className={`border-b bg-background/90 backdrop-blur ${sticky ? "sticky top-0 z-10" : ""}`}
+    >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link to="/" className="font-display text-2xl font-semibold">
           Folio<span className="text-primary">.</span>
