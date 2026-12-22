@@ -125,6 +125,19 @@ function MiniLibroVisual({ titulo, sello, esNocturno, esSepia }: { titulo: strin
     : esSepia
       ? "bg-[#EAE0C8]/70 border-[#2C2217]/15"
       : "bg-white border-black/10";
+  const fallbackClass = esNocturno
+    ? "bg-[#111827] text-[#E6ECF5]"
+    : esSepia
+      ? "bg-[#FBF6EA] text-[#2C2217]"
+      : "bg-[#F5F5F7] text-[#0D0D0D]";
+  const packTabClass = (active: boolean) =>
+    active
+      ? esNocturno
+        ? "bg-[#F8FAFC] text-[#090B0E]"
+        : "bg-[#090B0E] text-white"
+      : esNocturno
+        ? "bg-[#162032] text-[#CBD5E1] hover:bg-[#22314B]"
+        : "bg-white/90 text-[#061B3A] hover:bg-black/5";
 
   return (
     <div className={`group relative aspect-[3/4] w-full overflow-hidden rounded-md border ${frameBg}`}>
@@ -136,14 +149,24 @@ function MiniLibroVisual({ titulo, sello, esNocturno, esSepia }: { titulo: strin
           className="h-full w-full object-contain p-2" 
         />
       ) : (
-        <div className={`flex h-full flex-col justify-center p-4 text-center ${esNocturno ? 'bg-slate-900 text-white' : esSepia ? 'bg-[#FBF6EA] text-[#2C2217]' : 'bg-slate-100 text-[#0D0D0D]'}`}>
+        <div className={`flex h-full flex-col justify-center p-4 text-center ${fallbackClass}`}>
           <p className="text-[10px] font-bold text-primary uppercase">{sello}</p>
           <p className="mt-1 text-xs font-bold leading-tight line-clamp-3">{titulo}</p>
         </div>
       )}
       <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-        <button onClick={() => setVista("libro")} className={`rounded px-2 py-0.5 text-[9px] font-bold ${vista === "libro" ? "bg-primary text-white" : "bg-white/90"}`}>LIBRO</button>
-        <button onClick={() => setVista("manual")} className={`rounded px-2 py-0.5 text-[9px] font-bold ${vista === "manual" ? "bg-primary text-white" : "bg-white/90"}`}>GUÍA</button>
+        <button
+          onClick={() => setVista("libro")}
+          className={`rounded px-2 py-0.5 text-[9px] font-bold ${packTabClass(vista === "libro")}`}
+        >
+          LIBRO
+        </button>
+        <button
+          onClick={() => setVista("manual")}
+          className={`rounded px-2 py-0.5 text-[9px] font-bold ${packTabClass(vista === "manual")}`}
+        >
+          GUÍA
+        </button>
       </div>
     </div>
   );
@@ -191,23 +214,35 @@ function Categorias() {
   const navAlignClasses =
     "[&_header_nav]:!ml-auto [&_header_nav]:!justify-end [&_header_nav]:!translate-x-5 sm:[&_header_nav]:!translate-x-6 md:[&_header_nav]:!translate-x-8 lg:[&_header_nav]:!translate-x-10 xl:[&_header_nav]:!translate-x-12";
 
-  const rootClasses = esNocturno
-    ? `min-h-screen bg-[#070B12] text-[#E6ECF5] [&_header]:!bg-[#0B111C]/95 [&_header]:border-b [&_header]:border-white/10 [&_header_a_span]:!text-[#FF4D6D] [&_header_nav_a]:!text-[#4ADE80] [&_header_nav_a:hover]:!text-[#86EFAC] ${navAlignClasses} [&_h1]:!text-[#93C5FD] [&_h2]:!text-[#E6ECF5] [&_p]:!text-[#CBD5E1] [&_h1+p]:!text-[#CBD5E1] [&_h1~div_p]:!text-[#CBD5E1] [&_section_p:first-child]:!text-[#C4B5FD] [&_div:has(>h1)>p:first-child]:!text-[#C4B5FD] [&_[class*='kicker']]:!text-[#C4B5FD] [&_[class*='eyebrow']]:!text-[#C4B5FD]`
-    : esSepia
-      ? `min-h-screen bg-[#F4ECD8] text-[#2C2217] [&_header]:!bg-[#EAE0C8]/95 [&_header]:border-b [&_header]:border-[#2C2217]/15 [&_header_a_span]:!text-[#B91C1C] [&_header_nav_a]:!text-[#2D6A4F] [&_header_nav_a:hover]:!text-[#1B4332] ${navAlignClasses} [&_h1]:!text-[#1E3A5F] [&_h2]:!text-[#2C2217] [&_p]:!text-[#2C2217] [&_h1+p]:!text-[#2C2217] [&_h1~div_p]:!text-[#2C2217] [&_section_p:first-child]:!text-[#5B21B6] [&_div:has(>h1)>p:first-child]:!text-[#5B21B6] [&_[class*='kicker']]:!text-[#5B21B6] [&_[class*='eyebrow']]:!text-[#5B21B6]`
-      : `min-h-screen bg-white text-[#0D0D0D] [&_header_a_span]:!text-[#D92D20] [&_header_nav_a]:!text-[#3B9A2A] [&_header_nav_a:hover]:!text-[#2D7A20] ${navAlignClasses} [&_h1]:!text-[#061B3A] [&_h2]:!text-[#0D0D0D] [&_p]:!text-[#0D0D0D] [&_h1+p]:!text-[#0D0D0D] [&_h1~div_p]:!text-[#0D0D0D] [&_section_p:first-child]:!text-[#6D28D9] [&_div:has(>h1)>p:first-child]:!text-[#6D28D9] [&_[class*='kicker']]:!text-[#6D28D9] [&_[class*='eyebrow']]:!text-[#6D28D9]`;
+  const rootClasses = `min-h-screen ${navAlignClasses}`;
 
   const cardClasses = esNocturno
     ? "rounded-lg border border-white/15 bg-[#111827] p-4 shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
     : esSepia
       ? "rounded-lg border border-[#2C2217]/15 bg-[#FBF6EA] p-4 shadow-[0_2px_12px_rgba(44,34,23,0.06)]"
-      : "rounded-lg border border-black/10 bg-[#F5F5F7] p-4 shadow-sm";
+      : "rounded-lg border border-black/10 bg-[#F5F5F7] p-4 shadow-[0_2px_12px_rgba(0,0,0,0.04)]";
 
   const btnCartClasses = esNocturno
     ? "mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#2563EB] py-2 text-center text-sm font-medium text-white hover:bg-[#1D4ED8]"
     : esSepia
       ? "mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#1E4E79] py-2 text-center text-sm font-medium text-[#FBF6EA] hover:bg-[#163A5A]"
       : "mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#1D5FA8] py-2 text-center text-sm font-medium text-white hover:bg-[#164B87]";
+  const catalogSectionBorderClass = esNocturno ? "border-white/15" : "border-black/10";
+  const catalogTableBorderClass = esNocturno
+    ? "border-white/15"
+    : esSepia
+      ? "border-[#2C2217]/15"
+      : "border-black/10";
+  const catalogHeaderClass = esNocturno
+    ? "bg-[#111827] text-[#E6ECF5]"
+    : esSepia
+      ? "bg-[#EAE0C8] text-[#2C2217]"
+      : "bg-[#F5F5F7] text-[#061B3A]";
+  const catalogRowHoverClass = esNocturno
+    ? "hover:bg-white/5"
+    : esSepia
+      ? "hover:bg-[#2C2217]/5"
+      : "hover:bg-[#0D0D0D]/5";
 
   return (
     <div className={rootClasses}>
@@ -220,7 +255,7 @@ function Categorias() {
         {librosPorEditorial.map(ed => ed.libros.length > 0 && (
           <section key={ed.name} className="mb-16 border-t pt-8">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-2xl font-bold text-[#061B3A]">{ed.name}</h2>
+              <h2 className="text-2xl font-bold">{ed.name}</h2>
               {ed.link && <a href={ed.link} target="_blank" rel="noopener" className="text-sm font-bold text-primary hover:underline">Ir a tienda oficial →</a>}
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -238,11 +273,11 @@ function Categorias() {
           </section>
         ))}
 
-        <section className={`mt-16 border-t pt-12 ${esNocturno ? 'border-white/10' : 'border-black/10'}`}>
+        <section className={`mt-16 border-t pt-12 ${catalogSectionBorderClass}`}>
           <h2 className="mb-8 text-3xl font-bold">Catálogo Completo (Lista)</h2>
-          <div className={`overflow-hidden rounded-lg border ${esNocturno ? 'border-white/10' : esSepia ? 'border-[#2C2217]/15' : 'border-black/10'}`}>
+          <div className={`overflow-hidden rounded-lg border ${catalogTableBorderClass}`}>
             <table className="w-full text-left text-sm">
-              <thead className={`${esNocturno ? 'bg-[#1F2937] text-white' : esSepia ? 'bg-[#EAE0C8] text-[#2C2217]' : 'bg-[#F5F5F7] text-[#061B3A]'} font-bold`}>
+              <thead className={`${catalogHeaderClass} font-bold`}>
                 <tr>
                   <th className="px-6 py-4">Título</th>
                   <th className="px-6 py-4">Editorial</th>
@@ -252,7 +287,7 @@ function Categorias() {
               </thead>
               <tbody className={`divide-y ${esNocturno ? 'divide-white/5' : esSepia ? 'divide-[#2C2217]/10' : 'divide-black/5'}`}>
                 {todosLibros.sort((a, b) => a.titulo.localeCompare(b.titulo)).map(libro => (
-                  <tr key={libro.titulo} className={`transition-colors ${esNocturno ? 'hover:bg-white/5' : esSepia ? 'hover:bg-[#2C2217]/5' : 'hover:bg-slate-50'}`}>
+                  <tr key={libro.titulo} className={`transition-colors ${catalogRowHoverClass}`}>
                     <td className="px-6 py-4 font-medium">{libro.titulo}</td>
                     <td className="px-6 py-4 opacity-70">{libro.edicion.sello}</td>
                     <td className="px-6 py-4 text-xs font-bold text-primary uppercase">{libro.nivel}</td>

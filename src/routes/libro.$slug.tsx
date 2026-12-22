@@ -19,20 +19,9 @@ function FichaLibro() {
   const esNocturno = mode === "nocturno";
   const esSepia = mode === "lectura";
 
-  const pageClass = esNocturno
-    ? "min-h-screen bg-[#070B12] text-[#E6ECF5] [&_header]:!bg-[#0B111C]/95 [&_header]:border-b [&_header]:border-white/10 [&_header_a_span]:!text-[#FF4D6D] [&_header_nav_a]:!text-[#4ADE80] [&_header_nav_a:hover]:!text-[#86EFAC] [&_h1]:!text-[#93C5FD] [&_h2]:!text-[#E6ECF5] [&_p]:!text-[#CBD5E1] [&_h1+p]:!text-[#CBD5E1] [&_section_p:first-child]:!text-[#C4B5FD]"
-    : esSepia
-      ? "min-h-screen bg-[#F4ECD8] text-[#2C2217] [&_header]:!bg-[#EAE0C8]/95 [&_header]:border-b [&_header]:border-[#2C2217]/15 [&_header_a_span]:!text-[#B91C1C] [&_header_nav_a]:!text-[#2D6A4F] [&_header_nav_a:hover]:!text-[#1B4332] [&_h1]:!text-[#1E3A5F] [&_h2]:!text-[#2C2217] [&_p]:!text-[#2C2217] [&_h1+p]:!text-[#2C2217] [&_section_p:first-child]:!text-[#5B21B6]"
-      : "min-h-screen bg-white text-[#0D0D0D] [&_header_a_span]:!text-[#D92D20] [&_header_nav_a]:!text-[#3B9A2A] [&_header_nav_a:hover]:!text-[#2D7A20] [&_h1]:!text-[#061B3A] [&_h2]:!text-[#0D0D0D] [&_p]:!text-[#0D0D0D] [&_h1+p]:!text-[#0D0D0D] [&_section_p:first-child]:!text-[#6D28D9]";
-  const panelClass = esNocturno
-    ? "border-white/15 bg-[#111827]"
-    : esSepia
-      ? "border-[#2C2217]/15 bg-[#FBF6EA]"
-      : "border-black/10 bg-[#F5F5F7]";
-
   if (!libro) {
     return (
-      <div className={pageClass}>
+      <div className="min-h-screen">
         <SiteHeader />
         <PageTitle kicker="Catálogo Folio" title="Libro no encontrado">
           No encontramos ese título en la biblioteca.
@@ -63,13 +52,13 @@ function FichaLibro() {
         ? "Explora esta historia publicada por la comunidad de Folio."
         : "Explora esta obra de la colección de Cómics y arte.";
   const piezaVisualClass = esNocturno
-    ? "border-white/15 bg-gradient-to-br from-[#0B111C] to-[#1D5FA8] text-white"
+    ? "border-white/15 bg-gradient-to-br from-[#0B111C] to-[#2563EB] text-white"
     : esSepia
       ? "border-[#2C2217]/15 bg-gradient-to-br from-[#FBF6EA] to-[#EAE0C8] text-[#2C2217]"
       : "border-black/10 bg-gradient-to-br from-[#061B3A] to-[#1D5FA8] text-white";
 
   return (
-    <div className={pageClass}>
+    <div className="min-h-screen">
       <SiteHeader />
       <PageTitle kicker={libro.nivel} title={libro.titulo}>
         {descripcion}
@@ -98,15 +87,11 @@ function FichaLibro() {
           </div>
         )}
 
-        <section className={`h-fit rounded-lg border p-6 ${panelClass}`}>
+        <section className="h-fit rounded-lg border border-border bg-card p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             {libro.tipo ?? "Edición de catálogo"}
           </p>
-          <h2
-            className={`mt-2 text-2xl font-bold ${esNocturno ? "text-[#93C5FD]" : "text-[#061B3A]"}`}
-          >
-            {libro.titulo}
-          </h2>
+          <h2 className="mt-2 text-2xl font-bold">{libro.titulo}</h2>
           <p className="mt-2 text-sm opacity-75">{libro.nivel}</p>
 
           {libro.autor && (
@@ -131,7 +116,7 @@ function FichaLibro() {
           <button
             type="button"
             disabled
-            className="w-full cursor-not-allowed rounded-full bg-[#1D5FA8] py-3 text-sm font-semibold text-white opacity-70"
+            className="w-full cursor-not-allowed rounded-full bg-primary py-3 text-sm font-semibold text-primary-foreground opacity-70"
           >
             {accionLabel}
           </button>
