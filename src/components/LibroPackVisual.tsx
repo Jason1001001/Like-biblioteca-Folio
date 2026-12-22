@@ -220,16 +220,16 @@ export function LibroPackVisual({
             />
             {vista === "libro" && (
               <>
-                <span className="pointer-events-none absolute left-2 top-2 rounded bg-[#061B3A]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                <span className="pointer-events-none absolute left-3 top-[13px] max-w-[calc(100%-1.5rem)] truncate rounded bg-[#061B3A]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                   {edicion.sello}
                 </span>
-                <span className="pointer-events-none absolute bottom-2 right-2 rounded bg-[#061B3A]/75 px-1.5 py-0.5 text-[9px] font-medium text-white/95">
+                <span className="pointer-events-none absolute bottom-3 right-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-[#061B3A]/75 px-1.5 py-0.5 text-[9px] font-medium text-white/95">
                   {edicion.formato}
                 </span>
               </>
             )}
             {vista === "manual" && (
-              <span className="pointer-events-none absolute left-2 top-2 rounded bg-[#1E3A5F]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+              <span className="pointer-events-none absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-[#1E3A5F]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                 Manual Folio
               </span>
             )}

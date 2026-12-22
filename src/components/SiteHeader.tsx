@@ -11,7 +11,7 @@ const links = [
   { to: "/especiales", label: "Ediciones especiales" },
 ] as const;
 
-export function SiteHeader({ sticky = true }: { sticky?: boolean } = {}) {
+export function SiteHeader({ sticky = false }: { sticky?: boolean } = {}) {
   const navigate = useNavigate();
   const { mode } = useThemeStore();
   const randomButtonColor =
@@ -36,7 +36,7 @@ export function SiteHeader({ sticky = true }: { sticky?: boolean } = {}) {
         <Link to="/" className="font-display text-2xl font-semibold">
           Folio<span className="text-primary">.</span>
         </Link>
-        <nav className="flex flex-wrap gap-5 text-sm">
+        <nav className="ml-auto flex translate-x-5 flex-wrap justify-end gap-5 text-sm sm:translate-x-6 md:translate-x-8 lg:translate-x-10 xl:translate-x-12">
           {links.map((l) => (
             <Link
               key={l.to}

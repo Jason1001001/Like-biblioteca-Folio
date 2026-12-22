@@ -28,11 +28,18 @@ function Index() {
       <SiteHeader />
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-primary">Lee · Aprende · Publica · Imprime</p>
+          <p className="page-kicker text-xs uppercase tracking-[0.2em]">
+            Lee · Aprende · Publica · Imprime
+          </p>
           <h1 className="mt-4 text-5xl md:text-6xl font-semibold leading-[1.05]">La biblioteca que te guía y convierte historias en libros.</h1>
           <p className="mt-5 text-lg text-muted-foreground">Para estudiantes y tutores que no saben qué leer, y para autores que guardan sus historias en un cajón.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/academico" className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90">Encuentra tu ruta de lectura</Link>
+            <Link
+              to="/academico"
+              className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90"
+            >
+              Encuentra tu ruta de lectura
+            </Link>
             <Link to="/comunidad" className="rounded-md border border-foreground/20 px-5 py-3 font-medium hover:bg-secondary">Publicar mi historia</Link>
           </div>
         </div>
@@ -50,7 +57,7 @@ function Index() {
 
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="text-3xl font-semibold">Cómo genera ingresos Folio</h2>
+          <h2 className="text-3xl font-semibold !text-primary">Cómo genera ingresos Folio</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3 text-sm">
             {[
               ["Venta de libros", "Margen en libros académicos, especiales y raros, más comisiones de editoriales y enlaces de referidos."],
