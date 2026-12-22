@@ -184,6 +184,11 @@ export function LibroPackVisual({
   const idxActual = retryIndex[vista];
   const agotado = idxActual >= candidatos.length;
   const currentSrc = candidatos[Math.min(idxActual, candidatos.length - 1)] ?? encodeURI(baseSrc);
+  const brandRedTextClass = esNocturno
+    ? "!text-[#FF4D6D]"
+    : esSepia
+      ? "!text-[#B91C1C]"
+      : "!text-[#D92D20]";
 
   useEffect(() => {
     setRetryIndex({ libro: 0, manual: 0, caja: 0 });
@@ -220,16 +225,16 @@ export function LibroPackVisual({
             />
             {vista === "libro" && (
               <>
-                <span className="pointer-events-none absolute left-3 top-[13px] max-w-[calc(100%-1.5rem)] truncate rounded bg-[#061B3A]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                <span className="pointer-events-none absolute left-3 top-[14px] max-w-[calc(100%-1.5rem)] truncate rounded bg-[#061B3A]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                   {edicion.sello}
                 </span>
-                <span className="pointer-events-none absolute bottom-3 right-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-[#061B3A]/75 px-1.5 py-0.5 text-[9px] font-medium text-white/95">
+                <span className="pointer-events-none absolute bottom-[14px] right-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-[#061B3A]/75 px-1.5 py-0.5 text-[9px] font-medium text-white/95">
                   {edicion.formato}
                 </span>
               </>
             )}
             {vista === "manual" && (
-              <span className="pointer-events-none absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-[#1E3A5F]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+              <span className="pointer-events-none absolute left-3 top-[14px] max-w-[calc(100%-1.5rem)] truncate rounded bg-[#1E3A5F]/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                 Manual Folio
               </span>
             )}
@@ -268,10 +273,16 @@ export function LibroPackVisual({
               <span className="text-[10px] !text-white/80">Protección envío</span>
             </div>
             <div className="rounded border border-dashed border-[#F5B82E]/70 px-2.5 py-2 text-center">
-              <p className="text-xs font-extrabold tracking-wide !text-white">FOLIO PROTECT BOX</p>
-              <p className="mt-0.5 line-clamp-1 text-[10px] !text-white/90">{titulo}</p>
+              <p className="text-xs font-extrabold tracking-wide !text-white">
+                <span className={brandRedTextClass}>FOLIO PROTECT BOX</span>
+              </p>
+              <p className="mt-0.5 line-clamp-1 text-[10px] !text-white/90">
+                <span className={brandRedTextClass}>{titulo}</span>
+              </p>
             </div>
-            <p className="text-[9px] !text-white/80">Empaque exterior desechable de seguridad</p>
+            <p className="text-[9px] !text-white/80">
+              <span className={brandRedTextClass}>Empaque exterior desechable de seguridad</span>
+            </p>
           </div>
         )}
       </div>
