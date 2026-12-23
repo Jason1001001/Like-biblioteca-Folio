@@ -1,6 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { FormularioPublicar } from "@/components/FormularioPublicar";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
+import { useObrasStore } from "@/hooks/use-obras-store";
+import { slugifyLibro } from "@/lib/catalog";
 import { historias } from "@/lib/data";
+import { formatearClp } from "@/lib/demoData";
 
 export const Route = createFileRoute("/comunidad")({
   head: () => ({
@@ -15,6 +19,8 @@ export const Route = createFileRoute("/comunidad")({
 });
 
 function Comunidad() {
+  const { obras, eliminar } = useObrasStore();
+
   return (
     <div>
       <SiteHeader />
@@ -29,11 +35,49 @@ function Comunidad() {
               <h3 className="mt-1 text-xl font-semibold">{h.titulo}</h3>
               <p className="text-sm text-muted-foreground">por {h.autor} · {h.lecturas} lecturas</p>
             </div>
-            <button className="self-end whitespace-nowrap rounded-md border px-3 py-2 text-sm hover:bg-secondary">
-              {h.fisico ? "Reservar físico" : "Leer"}
-            </button>
+            <Link
+              to="/libro/$slug"
+              params={{ slug: slugifyLibro(h.titulo) }}
+              className="self-end whitespace-nowrap rounded-md border px-3 py-2 text-sm hover:bg-secondary"
+            >
+              Ver ficha
+            </Link>
           </article>
         ))}
+      </div>
+
+      <div className="mx-auto max-w-6xl px-6 pb-16">
+        <FormularioPublicar />
+
+        {obras.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-semibold">Tus envíos</h2>
+            <ul className="mt-4 divide-y border-y">
+              {obras.map((obra) => (
+                <li key={obra.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
+                  <div>
+                    <h3 className="text-lg font-semibold">{obra.titulo}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {obra.genero} · por {obra.autor} ·{" "}
+                      {obra.precioClp === 0 ? "Gratis" : formatearClp(obra.precioClp)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4 text-sm">
+                    <span className="font-medium">Pendiente de revisión</span>
+                    <button
+                      type="button"
+                      onClick={() => eliminar(obra.id)}
+                      aria-label={`Eliminar ${obra.titulo}`}
+                      className="text-primary hover:underline"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );
