@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import { SiteHeader } from "@/components/SiteHeader";
+import { calcularLiquidacion8020, formatearClp } from "@/lib/demoData";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,6 +22,9 @@ const secciones = [
   { to: "/comics", t: "Cómics y arte", d: "Cómic digital, dibujo a lápiz y arte. Del éxito al papel." },
   { to: "/especiales", t: "Ediciones especiales", d: "Libros raros, difíciles de conseguir y selecciones curadas." },
 ] as const;
+
+// Venta de ejemplo para explicar el reparto; usa el mismo cálculo que el carrito.
+const ejemploVenta = calcularLiquidacion8020(12000);
 
 function Index() {
   return (
@@ -57,7 +61,7 @@ function Index() {
 
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="text-3xl font-semibold !text-primary">Cómo genera ingresos Folio</h2>
+          <h2 className="text-3xl font-semibold !text-ink-foreground">Cómo genera ingresos Folio</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3 text-sm">
             {[
               ["Venta de libros", "Margen en libros académicos, especiales y raros, más comisiones de editoriales y enlaces de referidos."],
@@ -65,10 +69,31 @@ function Index() {
               ["Suscripción y colegios", "Plan premium de guías de lectura para familias, tutores y convenios con instituciones."],
             ].map(([t, d]) => (
               <div key={t} className="border-t border-ink-foreground/20 pt-4">
-                <h3 className="text-lg font-semibold">{t}</h3>
+                <h3 className="text-lg font-semibold !text-ink-foreground">{t}</h3>
                 <p className="mt-2 opacity-80">{d}</p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-12 border-t border-ink-foreground/20 pt-8">
+            <h3 className="text-2xl font-semibold !text-ink-foreground">
+              El autor recibe el 80 % de cada venta
+            </h3>
+            <p className="mt-2 text-sm opacity-80">
+              Ejemplo con una obra digital de {formatearClp(ejemploVenta.precioClp)}:
+            </p>
+            <dl className="mt-5 grid grid-cols-[4fr_1fr] gap-1 text-sm">
+              <div className="rounded-l-md bg-ink-foreground p-4 text-ink">
+                <dt>Autor (80 %)</dt>
+                <dd className="mt-1 text-xl font-semibold">{formatearClp(ejemploVenta.montoAutor)}</dd>
+              </div>
+              <div className="min-w-32 rounded-r-md border border-ink-foreground/40 p-4">
+                <dt>Folio (20 %)</dt>
+                <dd className="mt-1 text-xl font-semibold">
+                  {formatearClp(ejemploVenta.comisionPlataforma)}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
