@@ -15,7 +15,7 @@ export function ThemeToggle() {
     : "bg-white !text-[#061B3A] hover:bg-[#F3F4F6]";
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-[76px] z-40 flex w-full justify-end pr-2 sm:pr-3 md:pr-4 lg:pr-6 xl:pr-8">
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex w-full justify-center lg:bottom-auto lg:top-[76px] lg:justify-end lg:pr-6 xl:pr-8">
       <div className="pointer-events-auto inline-flex items-center gap-3">
         <button
           onClick={toggleLectura}

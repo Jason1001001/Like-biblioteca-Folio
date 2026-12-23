@@ -217,7 +217,7 @@ function Categorias() {
   }));
 
   const navAlignClasses =
-    "[&_header_nav]:!ml-auto [&_header_nav]:!justify-end [&_header_nav]:!translate-x-5 sm:[&_header_nav]:!translate-x-6 md:[&_header_nav]:!translate-x-8 lg:[&_header_nav]:!translate-x-10 xl:[&_header_nav]:!translate-x-12";
+    "[&_header_nav]:!ml-auto [&_header_nav]:!justify-end xl:[&_header_nav]:!translate-x-12";
 
   const rootClasses = `min-h-screen ${navAlignClasses}`;
 

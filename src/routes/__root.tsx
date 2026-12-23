@@ -127,7 +127,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen bg-background text-foreground" data-theme={mode}>
+      <div className="min-h-screen bg-background pb-16 text-foreground lg:pb-0" data-theme={mode}>
         <ThemeToggle />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
