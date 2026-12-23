@@ -6,7 +6,16 @@ import { routeTree } from "@/routeTree.gen";
 import { calcularLiquidacion8020 } from "@/lib/demoData";
 
 describe("App routing", () => {
-  it.each(["/", "/academico", "/comunidad", "/comics", "/especiales"])(
+  it.each([
+    "/",
+    "/academico",
+    "/categorias",
+    "/comunidad",
+    "/comics",
+    "/especiales",
+    "/carrito",
+    "/libro/papelucho",
+  ])(
     "matches a page for %s instead of falling back to not found",
     (path) => {
       const router = createRouter({
