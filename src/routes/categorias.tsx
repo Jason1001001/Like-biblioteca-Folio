@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
+import { BuscadorLibros } from "@/components/BuscadorLibros";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import { niveles } from "@/lib/data";
+import { filtrarLibros, type FiltrosLibros } from "@/lib/filtrar-libros";
 import { useThemeStore } from "@/hooks/use-theme-store";
 
 export const Route = createFileRoute("/categorias")({
@@ -173,6 +175,7 @@ function MiniLibroVisual({ titulo, sello, esNocturno, esSepia }: { titulo: strin
 }
 
 function Categorias() {
+  const [filtros, setFiltros] = useState<FiltrosLibros>({ texto: "", nivel: "" });
   const { mode } = useThemeStore();
   const esNocturno = mode === 'nocturno';
   const esSepia = mode === 'lectura';
@@ -189,11 +192,13 @@ function Categorias() {
     { name: "Curaduría Folio", aliases: ["Curaduría Folio"] },
   ];
 
-  const todosLibros = niveles.flatMap(n => [
+  const catalogo = niveles.flatMap(n => [
     ...n.libros.map(l => ({ titulo: l, slug: slugify(l), nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(l.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } })),
     ...n.complementarios.map(c => ({ titulo: c.titulo, slug: slugify(c.titulo), nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(c.titulo.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } })),
     ...(n.especialesNivel ?? []).map(e => ({ titulo: e.titulo, slug: slugify(e.titulo), nivel: n.nombre, edicion: EDICIONES_UNIVERSALES[slugify(e.titulo.replace(/[—–-]/g, " ")).replace(/-/g, " ")] ?? { sello: "Edición universal" } }))
   ]);
+
+  const todosLibros = filtrarLibros(catalogo, filtros);
 
   const editorialDe = (sello: string) => {
     const partesSello = sello.split("/").map(slugify);
@@ -252,6 +257,13 @@ function Categorias() {
       </PageTitle>
 
       <div className="mx-auto max-w-6xl px-6 pb-16">
+        <BuscadorLibros
+          filtros={filtros}
+          niveles={niveles.map((n) => n.nombre)}
+          resultados={todosLibros.length}
+          onCambiar={setFiltros}
+        />
+
         {librosPorEditorial.map(ed => ed.libros.length > 0 && (
           <section key={ed.name} className="mb-16 border-t pt-8">
             <div className="mb-6 flex items-center justify-between">
@@ -273,8 +285,13 @@ function Categorias() {
           </section>
         ))}
 
+        {todosLibros.length === 0 && (
+          <p className="text-lg">No encontramos libros con esos filtros. Prueba con otra palabra.</p>
+        )}
+
+        {todosLibros.length > 0 && (
         <section className={`mt-16 border-t pt-12 ${catalogSectionBorderClass}`}>
-          <h2 className="mb-8 text-3xl font-bold">Catálogo Completo (Lista)</h2>
+          <h2 className="mb-8 text-3xl font-bold">{filtros.texto || filtros.nivel ? "Resultados (Lista)" : "Catálogo Completo (Lista)"}</h2>
           <div className={`overflow-hidden rounded-lg border ${catalogTableBorderClass}`}>
             <table className="w-full text-left text-sm">
               <thead className={`${catalogHeaderClass} font-bold`}>
@@ -300,6 +317,7 @@ function Categorias() {
             </table>
           </div>
         </section>
+        )}
       </div>
     </div>
   );
