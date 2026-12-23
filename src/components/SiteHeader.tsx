@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Shuffle } from "lucide-react";
 import { bibliotecaAleatoria } from "@/lib/catalog";
 import { useThemeStore } from "@/hooks/use-theme-store";
+import { contarUnidades, useCartStore } from "@/hooks/use-cart-store";
 
 const links = [
   { to: "/categorias", label: "Categorías" },
@@ -14,6 +15,7 @@ const links = [
 export function SiteHeader({ sticky = false }: { sticky?: boolean } = {}) {
   const navigate = useNavigate();
   const { mode } = useThemeStore();
+  const unidades = useCartStore((state) => contarUnidades(state.items));
   const randomButtonColor =
     mode === "nocturno"
       ? "text-[#C4B5FD] hover:text-[#DDD6FE]"
@@ -47,6 +49,13 @@ export function SiteHeader({ sticky = false }: { sticky?: boolean } = {}) {
               {l.label}
             </Link>
           ))}
+          <Link
+            to="/carrito"
+            className="text-muted-foreground hover:text-foreground"
+            activeProps={{ className: "text-primary font-medium" }}
+          >
+            Carrito ({unidades})
+          </Link>
           <button
             type="button"
             onClick={abrirElementoAleatorio}

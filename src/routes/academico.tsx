@@ -4,6 +4,8 @@ import { LibroPackVisual } from "@/components/LibroPackVisual";
 import { SiteHeader, PageTitle } from "@/components/SiteHeader";
 import { niveles } from "@/lib/data";
 import { useThemeStore } from "@/hooks/use-theme-store";
+import { BotonCarrito } from "@/components/BotonCarrito";
+import { PRECIOS_DEMO } from "@/hooks/use-cart-store";
 
 export const Route = createFileRoute("/academico")({
   head: () => ({
@@ -138,7 +140,7 @@ function Academico() {
                   <h3 className={titleClasses}>{l}</h3>
                   <p className="mt-1 text-xs font-medium">Incluye manual de lectura + caja Folio</p>
                 </div>
-                <button className={btnCartClasses}>Agregar al carrito</button>
+                <BotonCarrito titulo={l} nivel={nivel.nombre} precioClp={PRECIOS_DEMO.rutaPrincipal} className={btnCartClasses} />
               </li>
             );
           })}
@@ -167,7 +169,7 @@ function Academico() {
                   <h3 className={titleClasses}>{item.titulo}</h3>
                   <p className="mt-1 text-xs font-medium">Lectura breve · Manual y caja Folio</p>
                 </div>
-                <button className={btnCartClasses}>Agregar al carrito</button>
+                <BotonCarrito titulo={item.titulo} nivel={nivel.nombre} precioClp={PRECIOS_DEMO.complementario} className={btnCartClasses} />
               </li>
             ))}
           </ul>
@@ -197,7 +199,7 @@ function Academico() {
                     <h3 className={titleClasses}>{item.titulo}</h3>
                     <p className="mt-1 text-xs font-medium">Material complementario · Manual y caja Folio</p>
                   </div>
-                  <button className={btnCartClasses}>Agregar al carrito</button>
+                  <BotonCarrito titulo={item.titulo} nivel={nivel.nombre} precioClp={PRECIOS_DEMO.apoyo} className={btnCartClasses} />
                 </li>
               ))}
             </ul>
